@@ -1,0 +1,273 @@
+.timeline-section {
+  z-index: 2;
+  position: relative;
+  background: var(--bg-body);
+}
+
+/* ==========================
+   PINNED SCROLL WRAPPER
+   ========================== */
+.timeline-pinned-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 800px;
+  max-width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================
+   THE SINGULARITY (BLACK HOLE)
+   ========================== */
+.black-hole-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.black-hole {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+}
+
+/* The dark void */
+.bh-core {
+  position: absolute;
+  inset: 5%;
+  background: #000;
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: 0 0 40px #000;
+}
+
+/* Glowing edge */
+.bh-event-horizon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 20px 5px rgba(255, 255, 255, 0.5),
+    0 0 50px 10px rgba(59, 130, 246, 0.4),
+    inset 0 0 30px rgba(255, 255, 255, 0.3);
+  z-index: 6;
+  animation: bh-pulse 4s ease-in-out infinite alternate;
+}
+
+/* Spinning glowing disk */
+.bh-accretion-disk {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250%;
+  height: 50%;
+  background: radial-gradient(ellipse at center, 
+    rgba(59, 130, 246, 0.5) 0%, 
+    rgba(6, 182, 212, 0.2) 40%, 
+    transparent 70%
+  );
+  transform: translate(-50%, -50%) rotateX(75deg);
+  border-radius: 50%;
+  filter: blur(20px);
+  z-index: 3;
+  animation: bh-spin 10s linear infinite;
+}
+
+/* Light warping effect */
+.bh-light-distortion {
+  position: absolute;
+  inset: -100px;
+  background: radial-gradient(circle at center, 
+    transparent 40%, 
+    rgba(255, 255, 255, 0.05) 50%, 
+    transparent 65%
+  );
+  border-radius: 50%;
+  filter: blur(15px);
+  z-index: 2;
+  animation: bh-distort 15s linear infinite;
+}
+
+/* Outer photon sphere glow */
+.bh-photon-sphere {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(circle at center, 
+    rgba(59, 130, 246, 0.15) 0%, 
+    transparent 70%
+  );
+  filter: blur(30px);
+  z-index: 1;
+}
+
+/* --- Dynamic Category Label --- */
+.timeline-category-label {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.8em;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 20px rgba(59, 130, 246, 1);
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+  animation: label-float 4s ease-in-out infinite alternate;
+}
+
+@keyframes bh-pulse {
+  from { transform: scale(0.98); opacity: 0.8; }
+  to { transform: scale(1.02); opacity: 1; }
+}
+
+@keyframes bh-spin {
+  from { transform: translate(-50%, -50%) rotateX(75deg) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(75deg) rotate(360deg); }
+}
+
+@keyframes bh-distort {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes label-float {
+  from { transform: translate(-50%, -60%); opacity: 0.6; }
+  to { transform: translate(-50%, -40%); opacity: 1; }
+}
+
+/* ==========================
+   3D CARDS SCENE
+   ========================== */
+.timeline-3d-scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  perspective: 1200px; /* Essential for 3D depth */
+  z-index: 6; /* Physically in front of the cloud base */
+}
+
+/* Individual Card Wrapper */
+.timeline-3d-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* The GSAP Timeline manages the transform, so we just center it here and offset by half its width/height */
+  margin-top: -120px;
+  margin-left: -170px;
+  width: 340px;
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+}
+
+/* Card Content Styling */
+.timeline-card-content {
+  padding: 1.8rem;
+  border-radius: 24px;
+  text-align: left;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-cloud);
+}
+
+.timeline-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+.timeline-card-year {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.timeline-status {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #22C55E;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.timeline-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.timeline-float-emoji {
+  font-size: 2.2rem;
+  position: absolute;
+  top: -30px;
+  right: -10px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+  animation: float-emoji 3s ease-in-out infinite alternate;
+}
+
+.card-left .timeline-float-emoji {
+  right: auto;
+  left: -10px;
+}
+
+@keyframes float-emoji {
+  0% { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* Scroll indicator label at the bottom of the pinned container */
+.timeline-scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  animation: pulse-core 2s ease-in-out infinite;
+}
+
+/* Responsive constraints */
+@media (max-width: 768px) {
+  .timeline-center-cloud {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .timeline-3d-card {
+    width: 280px;
+    margin-left: -140px;
+  }
+}

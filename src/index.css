@@ -1,0 +1,288 @@
+/* =============================================
+   DESIGN SYSTEM — Premium Blue 🌀
+   ============================================= */
+
+:root {
+  /* Premium Dark Blue palette */
+  --bg-sky: #030712;         /* Deepest midnight blue */
+  --bg-cloud: #0F172A;       /* Dark slate blue */
+  --bg-card: rgba(15, 23, 42, 0.65);
+  --bg-card-solid: #1E293B;
+  --text-primary: #F8FAFC;   /* Very light blue-white */
+  --text-secondary: rgba(248, 250, 252, 0.7);
+  --text-muted: #64748B;
+  --accent-1: #3B82F6;       /* Royal blue */
+  --accent-2: #06B6D4;       /* Cyan */
+  --accent-3: #93C5FD;       /* Soft light blue */
+  --accent-gradient: linear-gradient(135deg, #3B82F6, #06B6D4);
+  --accent-warm: linear-gradient(135deg, #1E40AF, #3B82F6);
+  --border-cloud: rgba(59, 130, 246, 0.1);
+  --border-hover: rgba(59, 130, 246, 0.3);
+  --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.4), 0 2px 12px rgba(59, 130, 246, 0.1);
+  --shadow-cloud: 0 4px 25px rgba(0, 0, 0, 0.3), 0 1px 8px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 15px 45px rgba(59, 130, 246, 0.15), 0 5px 15px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 20px 60px rgba(59, 130, 246, 0.2);
+  --radius-soft: 24px;
+  --radius-pill: 100px;
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Reset */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg-sky);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* --- Fun Cursor --- */
+.custom-cursor {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent-1);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.custom-cursor.hovering {
+  width: 55px;
+  height: 55px;
+  border-color: var(--accent-3);
+  background-color: rgba(255, 107, 157, 0.08);
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-1);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%);
+}
+
+/* --- Typography --- */
+.text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 15vw, 14rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.text-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-large {
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-body {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.text-accent {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-fun {
+  background: var(--accent-warm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* --- Cloud Card --- */
+.glass {
+  background: var(--bg-card);
+  border: 1px solid var(--border-cloud);
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-cloud);
+}
+
+.glass-strong {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-cloud);
+  border-radius: calc(var(--radius-soft) + 4px);
+  box-shadow: var(--shadow-float);
+}
+
+/* --- Section Layout --- */
+.section {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(4rem, 10vh, 8rem) clamp(2rem, 6vw, 6rem);
+  overflow: hidden;
+}
+
+.section-divider {
+  border-top: 1px solid var(--border-cloud);
+}
+
+/* --- Fun accent bar with gradient dot --- */
+.accent-bar {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.accent-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--accent-1);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-1);
+}
+
+/* --- Reveal Animations --- */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(80px);
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+
+.word-reveal .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+  margin-right: 0.3em;
+}
+
+/* --- Bouncy Button --- */
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.8rem;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-cloud);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: none;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+  box-shadow: var(--shadow-cloud);
+}
+
+.magnetic-btn:hover {
+  border-color: var(--accent-1);
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.06), rgba(0, 180, 216, 0.06));
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* --- Blue Glow decorations (renamed from floating-cloud) --- */
+.floating-cloud {
+  position: absolute;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Floating tag labels --- */
+.floating-tag {
+  position: absolute;
+  padding: 0.4rem 1rem;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-cloud);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-cloud);
+  pointer-events: none;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-sky); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent-1), var(--accent-2));
+  border-radius: 5px;
+}
+
+::selection {
+  background: var(--accent-1);
+  color: #fff;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .custom-cursor, .custom-cursor-dot { display: none !important; }
+  .section { padding: 3rem 1.5rem; }
+  .floating-tag { display: none; }
+}
