@@ -1,7 +1,8 @@
 .timeline-section {
-  z-index: 2;
+  z-index: 10;
   position: relative;
-  background: var(--bg-body);
+  background: var(--bg-sky);
+  margin-top: 5vh;
 }
 
 /* ==========================
@@ -78,7 +79,7 @@
   );
   transform: translate(-50%, -50%) rotateX(75deg);
   border-radius: 50%;
-  filter: blur(20px);
+  filter: blur(15px);
   z-index: 3;
   animation: bh-spin 10s linear infinite;
 }
@@ -157,8 +158,9 @@
   transform: translate(-50%, -50%);
   width: 100%;
   height: 100%;
-  perspective: 1200px; /* Essential for 3D depth */
-  z-index: 6; /* Physically in front of the cloud base */
+  perspective: 2000px; /* Higher is flatter and safer */
+  z-index: 6;
+  overflow: hidden;
 }
 
 /* Individual Card Wrapper */
@@ -166,21 +168,20 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  /* The GSAP Timeline manages the transform, so we just center it here and offset by half its width/height */
-  margin-top: -120px;
   margin-left: -170px;
   width: 340px;
-  will-change: transform, opacity, filter;
-  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transform-style: flat; /* Simpler for performance if 3D is heavy */
+  pointer-events: none; /* Avoid mouse calc issues during scroll */
 }
 
 /* Card Content Styling */
 .timeline-card-content {
-  padding: 1.8rem;
-  border-radius: 24px;
+  padding: 1.5rem;
+  border-radius: 20px;
   text-align: left;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  background: var(--bg-card-solid); /* Solid background is much faster */
   border: 1px solid var(--border-cloud);
 }
 

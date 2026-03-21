@@ -6,48 +6,22 @@ import './Timeline.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const milestones = [
-  // --- PROJECTS ---
+  // --- ACHIEVEMENTS ---
   {
-    year: 'Jan–May 2026',
-    title: 'University Portal 🏛️',
-    desc: 'Developed a full-stack University Management System using Django and MySQL.',
-    status: 'SHIPPED',
-    emoji: '🏛️',
-    category: 'PROJECTS',
+    year: 'Feb 2025',
+    title: 'Code a Haunt 1.0 — 9th Place 👻',
+    desc: 'Built a web application for students to connect and collaborate with fellow classmates.',
+    status: 'PLACED 9th',
+    emoji: '👻',
+    category: 'ACHIEVEMENTS',
   },
   {
-    year: 'Oct–Dec 2025',
-    title: 'Fraud Detection 🛡️',
-    desc: 'Built an end-to-end ML model for credit card fraud detection with 91% recall.',
-    status: 'DEPLOYED',
-    emoji: '🚀',
-    category: 'PROJECTS',
-  },
-  // --- TRAINING ---
-  {
-    year: 'Jun–Aug 2025',
-    title: 'Summer Training ☀️',
-    desc: 'Machine Learning training program. Practical experience with data structures and expert reasoning.',
-    status: 'COMPLETED',
-    emoji: '💻',
-    category: 'TRAINING',
-  },
-  // --- CERTIFICATES ---
-  {
-    year: 'Jan–Mar 2026',
-    title: 'Advanced AI Cert 🏅',
-    desc: 'DeepLearning.AI certification in Advanced Learning Algorithms and Neural Networks.',
-    status: 'CERTIFIED',
-    emoji: '🤖',
-    category: 'CERTIFICATES',
-  },
-  {
-    year: 'May–Aug 2025',
-    title: 'ML Specialization 🧠',
-    desc: 'DeepLearning.AI certification in Supervised and Unsupervised Learning. Mastered core ML algorithms.',
-    status: 'CERTIFIED',
-    emoji: '📜',
-    category: 'CERTIFICATES',
+    year: 'Mar 2024',
+    title: 'Coding Ninjas Hackathon — Top 5 🏆',
+    desc: 'Developed a travel-friendly budget planner featured in the top 5 entries of the competition.',
+    status: 'PLACED 5th',
+    emoji: '✈️',
+    category: 'ACHIEVEMENTS',
   },
   // --- EDUCATION ---
   {
@@ -82,18 +56,39 @@ export default function Timeline() {
   const holeRef = useRef(null);
   const categoryRef = useRef(null);
   const cardsRef = useRef([]);
+  const titleRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Entrance for the section title
+      gsap.from(titleRef.current, {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          end: 'top 50%',
+          scrub: 1,
+        },
+        y: 50,
+        opacity: 0,
+      });
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapperRef.current,
           start: 'top top',
-          end: '+=6000',
+          end: '+=4000', // Slightly more for better timing
           pin: true,
-          scrub: 1.5,
+          scrub: 1.2,
+          anticipatePin: 1.5,
         }
       });
+
+      // Reset to first category when at the absolute start
+      tl.add(() => {
+        if (categoryRef.current && tl.scrollTrigger.direction === -1) {
+          categoryRef.current.innerText = milestones[0].category;
+        }
+      }, 0.1);
 
       // Reveal the Black Hole
       tl.from(holeRef.current, {
@@ -105,20 +100,13 @@ export default function Timeline() {
 
       cardsRef.current.forEach((card, i) => {
         const isLeft = i % 2 === 0;
-        const timelineStart = 0.5 + i * 0.8;
-        
-        // Update category label text
-        tl.to(categoryRef.current, {
-          onStart: () => {
-            categoryRef.current.innerText = milestones[i].category;
-          },
-          duration: 0.1,
-        }, timelineStart);
+        // i=0: 0.8, i=1: 3.3, i=2: 5.8, i=3: 8.3, i=4: 10.8
+        const timelineStart = 0.8 + (i * 2.5); 
 
         gsap.set(card, {
-          scale: 0,
+          scale: 0.5,
           opacity: 0,
-          z: -1000,
+          z: -100,
           x: 0,
           y: 0,
         });
@@ -126,24 +114,36 @@ export default function Timeline() {
         tl.to(card, {
           scale: 1,
           opacity: 1,
-          z: 300,
-          x: isLeft ? -380 : 380,
-          y: gsap.utils.random(-60, 60),
+          z: 0, 
+          x: isLeft ? -300 : 300,
+          y: gsap.utils.random(-15, 15),
           duration: 1.5,
           ease: 'power3.out',
         }, timelineStart);
 
-        if (i < milestones.length - 1) {
-          tl.to(card, {
-            scale: 2,
-            opacity: 0,
-            filter: 'blur(20px)',
-            duration: 1,
-            ease: 'power2.in',
-            z: 1200, // Pass into the "screen"
-          }, timelineStart + 1.5);
-        }
+        // Simple fade out exit
+        tl.to(card, {
+          scale: 0.9,
+          opacity: 0,
+          duration: 1.2,
+          ease: 'power2.in',
+          z: 200, 
+          pointerEvents: 'none',
+        }, timelineStart + 1.6);
       });
+
+      // SINGLE PRECISE CATEGORY FLIP (between i=1 and i=2)
+      // Milestone 1 (i=1) starts at 3.3 and finishes exit at 4.9
+      // Milestone 2 (i=2) starts at 5.8
+      tl.add(() => {
+        const isForward = tl.scrollTrigger.direction === 1;
+        if (categoryRef.current) {
+          categoryRef.current.innerText = isForward ? "EDUCATION" : "ACHIEVEMENTS";
+        }
+      }, 5.0); // Exactly in the "void" between the two categories
+
+      // Extra buffer at the end
+      tl.to({}, { duration: 1 });
 
     }, sectionRef);
 
@@ -154,7 +154,7 @@ export default function Timeline() {
     <section ref={sectionRef} className="section section-divider timeline-section" id="timeline">
       <div className="text-mono" style={{ paddingLeft: '2rem', paddingTop: '2rem' }}>04 // Singularity</div>
 
-      <div className="accent-bar" style={{ paddingLeft: '2rem' }}>
+      <div ref={titleRef} className="accent-bar" style={{ paddingLeft: '2rem' }}>
         <h2 className="text-section-title">
           <span className="text-accent">Event</span> Horizon
         </h2>
@@ -164,7 +164,7 @@ export default function Timeline() {
         
         {/* Dynamic Category Heading */}
         <div ref={categoryRef} className="timeline-category-label text-mono">
-          PROJECTS
+          ACHIEVEMENTS
         </div>
 
         {/* CSS 3D Black Hole */}

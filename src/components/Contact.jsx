@@ -17,13 +17,13 @@ export default function Contact() {
       gsap.from(bigTextRef.current, {
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 70%',
-          end: 'top 20%',
-          scrub: 1,
+          start: 'top bottom', // Start animating as soon as it enters
+          end: 'top center', // Faster reveal
+          scrub: 1.5,
         },
         y: 100,
         opacity: 0,
-        scale: 0.8,
+        scale: 0.9,
       });
 
       const links = linksRef.current.querySelectorAll('.contact-link');

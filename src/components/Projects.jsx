@@ -27,25 +27,51 @@ const projects = [
     link: 'https://github.com/aryanchand227',
     date: 'May 2026',
   },
+];
+
+const training = [
   {
     id: 3,
     title: 'ML SUMMER TRAINING',
     subtitle: 'Applied Data Structures',
     description: 'Intensive training focusing on systematic problem-solving and mapping real-world problems to known techniques. Gained hands-on experience with major data structures and expert reasoning pipelines.',
     tags: ['Data Structures', 'ML Pipelines', 'Algorithms'],
-    number: '03',
-    link: 'https://github.com/aryanchand227',
+    number: '01',
+    link: 'https://drive.google.com/file/d/1i9F29GBBm5pFcewsrJEu97ZmnIJPNqqJ/view?usp=sharing',
     date: 'Aug 2025',
   },
+];
+
+const certificates = [
   {
     id: 4,
+    title: 'SUPERVISED ML: REGRESSION & CLASSIFICATION',
+    subtitle: 'DeepLearning.AI Certificate',
+    description: 'Mastered the fundamentals of supervised learning, including linear and logistic regression. Implemented optimization algorithms like gradient descent from scratch.',
+    tags: ['Regression', 'Classification', 'Optimization'],
+    number: '01',
+    link: 'https://www.coursera.org/account/accomplishments/verify/9969SOAH62W3',
+    date: 'Jul 2025',
+  },
+  {
+    id: 5,
     title: 'ADVANCED LEARNING ALGORITHMS',
-    subtitle: 'DeepLearning.AI Certification',
+    subtitle: 'DeepLearning.AI Certificate',
     description: 'Implemented advanced supervised learning and neural networks. Focused on best practices for building robust and scalable deep learning architectures.',
     tags: ['Neural Networks', 'PyTorch', 'Deep Learning'],
-    number: '04',
-    link: 'https://github.com/aryanchand227',
+    number: '02',
+    link: 'https://www.coursera.org/account/accomplishments/verify/XHIAWP3L4ORJ',
     date: 'Mar 2026',
+  },
+  {
+    id: 6,
+    title: 'UNSUPERVISED LEARNING & RECOMMENDER SYSTEMS',
+    subtitle: 'DeepLearning.AI Certificate',
+    description: 'Focused on unsupervised learning techniques including clustering, anomaly detection, and building content-based and collaborative filtering recommendation systems.',
+    tags: ['Clustering', 'Recommenders', 'Anomaly Detection'],
+    number: '03',
+    link: 'https://www.coursera.org/account/accomplishments/verify/I5FQVJG42UUH',
+    date: 'Sep 2025',
   },
 ];
 
@@ -59,10 +85,11 @@ function ProjectCard({ project }) {
           trigger: cardRef.current,
           start: 'top 85%',
           end: 'top 40%',
-          scrub: 1,
+          scrub: 1.5,
         },
-        y: 120,
+        y: 100,
         opacity: 0,
+        scale: 0.95,
       });
     }, cardRef);
 
@@ -148,7 +175,7 @@ function ProjectCard({ project }) {
             rel="noopener noreferrer" 
             className="project-link-btn magnetic-btn"
           >
-            Deploy / Source <ExternalLink size={16} />
+            Verify / Source <ExternalLink size={16} />
           </a>
         </div>
 
@@ -159,24 +186,6 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
   const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(headingRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          end: 'top 40%',
-          scrub: 1,
-        },
-        x: -80,
-        opacity: 0,
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <section
@@ -184,20 +193,55 @@ export default function Projects() {
       className="section section-divider projects-section"
       id="projects"
     >
-      <div className="text-mono" style={{ marginBottom: '4rem' }}>
-        02 // SELECTED WORKS
+      {/* 01. PROJECT MATRIX */}
+      <div className="project-category-block">
+        <div className="text-mono" style={{ marginBottom: '2rem' }}>
+          02.01 // SELECTED WORKS
+        </div>
+        <div className="accent-bar">
+          <h2 className="text-section-title">
+            <span className="text-accent">PROJECT</span> MATRIX
+          </h2>
+        </div>
+        <div className="projects-grid">
+          {projects.map((project, i) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       </div>
 
-      <div ref={headingRef} className="accent-bar">
-        <h2 className="text-section-title">
-          <span className="text-accent">PROJECT</span> MATRIX
-        </h2>
+      {/* 02. TRAINING MATRIX */}
+      <div className="project-category-block" style={{ marginTop: '8rem' }}>
+        <div className="text-mono" style={{ marginBottom: '2rem' }}>
+          02.02 // SPECIALIZED TRAINING
+        </div>
+        <div className="accent-bar">
+          <h2 className="text-section-title">
+            <span className="text-accent">TRAINING</span> MATRIX
+          </h2>
+        </div>
+        <div className="projects-grid">
+          {training.map((item) => (
+            <ProjectCard key={item.id} project={item} />
+          ))}
+        </div>
       </div>
 
-      <div className="projects-grid">
-        {projects.map((project, i) => (
-          <ProjectCard key={project.id} project={project} index={i} />
-        ))}
+      {/* 03. CERTIFICATE MATRIX */}
+      <div className="project-category-block" style={{ marginTop: '8rem' }}>
+        <div className="text-mono" style={{ marginBottom: '2rem' }}>
+          02.03 // OFFICIAL CERTIFICATIONS
+        </div>
+        <div className="accent-bar">
+          <h2 className="text-section-title">
+            <span className="text-accent">CERTIFICATE</span> MATRIX
+          </h2>
+        </div>
+        <div className="projects-grid">
+          {certificates.map((cert) => (
+            <ProjectCard key={cert.id} project={cert} />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -87,8 +87,8 @@ export default function About() {
     return () => ctx.revert();
   }, []);
 
-  const paragraph1 = "I am Aryan Chand, a Computer Science & Engineering student at Lovely Professional University specializing in Artificial Intelligence and Machine Learning. Having deep-rooted interests in supervised and unsupervised learning, I focus on building intelligent systems that bridges complex mathematics with real-world applications.";
-  const paragraph2 = "My approach is driven by 'Craftsmanship through Code' — the ideal that intelligent systems should be robust, transparent, and efficient. Whether I'm developing fraud detection systems or engineering university portals, I aim to simplify complex data into actionable insights through rigorous machine learning pipelines.";
+  const paragraph1 = "I am Aryan Chand, a Computer Science & Engineering student at Lovely Professional University specializing in AI, Machine Learning, and Android Development. I bridge the gap between complex intelligent systems and seamless mobile experiences, focusing on building robust applications that solve real-world problems.";
+  const paragraph2 = "My approach is driven by 'Craftsmanship through Code' — the ideal that every system, whether it's an ML pipeline or a mobile app, should be intuitive, transparent, and efficient. I aim to create impactful technology by combining the power of data intelligence with the accessibility of modern mobile platforms.";
 
   const words1 = paragraph1.split(' ');
   const words2 = paragraph2.split(' ');
@@ -154,14 +154,13 @@ export default function About() {
           <div className="about-card-label">Education</div>
           <div className="about-card-value">B.Tech CSE</div>
           <div className="about-card-sub">AI & ML — LPU, Phagwara</div>
-          <div className="about-card-detail">CGPA: 6.94</div>
         </div>
 
         <div className="about-card glass-strong">
           <div className="about-card-icon"><Cpu size={28} /></div>
           <div className="about-card-label">Focus</div>
-          <div className="about-card-value">Machine Learning</div>
-          <div className="about-card-sub">Neural Networks · Deep Learning · Backend Dev</div>
+          <div className="about-card-value">ML & Android Dev</div>
+          <div className="about-card-sub">Neural Networks · Kotlin · Native Apps · Deep Learning</div>
         </div>
       </div>
     </section>

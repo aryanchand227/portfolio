@@ -212,3 +212,13 @@
   .project-card-front, .project-card-back { padding: 1.5rem; }
   .project-link-btn { width: 100%; }
 }
+
+.project-category-block {
+  margin-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+  .project-category-block {
+    margin-bottom: 4rem;
+  }
+}

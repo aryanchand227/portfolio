@@ -6,10 +6,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const techTags = [
   "React", "Node.js", "Python", "Vite", "GSAP", 
-  "Three.js", "MongoDB", "TailwindCSS", "Figma", 
-  "Web3", "Next.js", "CSS3", "JavaScript", "TypeScript",
-  "LLMs", "Pytorch", "TensorFlow", "FastAPI", "Docker",
-  "Git", "AWS", "SQL", "OpenCV", "NLP"
+  "Three.js", "MongoDB", "Figma", 
+  "Next.js", "JavaScript", "TypeScript",
+  "Pytorch", "FastAPI", "Docker", "Git"
 ];
 
 export default function GlobalFlyingTags() {
@@ -19,31 +18,35 @@ export default function GlobalFlyingTags() {
     const ctx = gsap.context(() => {
       const tags = document.querySelectorAll('.global-float-tag');
       
-      tags.forEach((tag, i) => {
-        // Scroll scatter
-        gsap.to(tag, {
-          y: () => -(document.body.scrollHeight) * (0.5 + Math.random() * 0.8),
-          x: () => (Math.random() - 0.5) * window.innerWidth * 0.5,
-          rotation: (Math.random() - 0.5) * 180,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.body,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1.5,
-          },
-        });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.5, // Slightly higher for more "floaty" feel
+        }
+      });
 
-        // Continuous delicate wobble
+      tags.forEach((tag, i) => {
+        const scatterY = -(document.body.scrollHeight) * (0.3 + Math.random() * 0.5);
+        const scatterX = (Math.random() - 0.5) * window.innerWidth * 0.4;
+        
+        // Add to main timeline instead of separate ScrollTriggers
+        tl.to(tag, {
+          y: scatterY,
+          x: scatterX,
+          rotation: (Math.random() - 0.5) * 120,
+          ease: 'none',
+        }, 0);
+
+        // Individual continuous subtle wobble
         gsap.to(tag, {
-          y: '+=20',
-          x: '+=15',
-          rotation: '+=10',
-          duration: 3 + Math.random() * 3,
+          y: '+=10',
+          x: '+=10',
+          duration: 4 + Math.random() * 2,
           ease: 'sine.inOut',
           repeat: -1,
           yoyo: true,
-          delay: Math.random() * 2,
         });
       });
     }, containerRef);

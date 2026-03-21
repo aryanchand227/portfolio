@@ -28,7 +28,7 @@ function App() {
 
     // --- Lenis Smooth Scroll ---
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 1.2, // Slightly snappier
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: true,

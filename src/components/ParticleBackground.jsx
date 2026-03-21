@@ -54,49 +54,72 @@ function Particles({ count = 300 }) {
     if (!mesh.current) return;
     const time = state.clock.getElapsedTime();
 
-    mesh.current.rotation.y = time * 0.006 + mousePos.current.x * 0.05;
-    mesh.current.rotation.x = time * 0.004 + mousePos.current.y * 0.025;
+     mesh.current.rotation.y = time * 0.006 + mousePos.current.x * 0.02;
+    mesh.current.rotation.x = time * 0.004 + mousePos.current.y * 0.01;
 
-    const posArray = mesh.current.geometry.attributes.position.array;
-    for (let i = 0; i < count; i++) {
-      const ix = i * 3;
-      posArray[ix + 1] += Math.sin(time * 0.2 + i * 0.06) * 0.0008;
-    }
-    mesh.current.geometry.attributes.position.needsUpdate = true;
+    // Remove per-particle position updates for better performance
+    // mesh.current.geometry.attributes.position.needsUpdate = true;
   });
 
   return (
     <points ref={mesh}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
-        <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
-        <bufferAttribute attach="attributes-size" count={count} array={sizes} itemSize={1} />
+        <bufferAttribute
+          attach="attributes-position"
+          count={count}
+          array={positions}
+          itemSize={3}
+        />
+        <bufferAttribute
+          attach="attributes-color"
+          count={count}
+          array={colors}
+          itemSize={3}
+        />
+        <bufferAttribute
+          attach="attributes-size"
+          count={count}
+          array={sizes}
+          itemSize={1}
+        />
       </bufferGeometry>
-      <pointsMaterial size={0.035} vertexColors transparent opacity={0.5} sizeAttenuation depthWrite={false} />
+      <pointsMaterial
+        size={0.035}
+        vertexColors
+        transparent
+        opacity={0.4}
+        sizeAttenuation
+        depthWrite={false}
+      />
     </points>
   );
 }
 
 export default function ParticleBackground() {
-  
   // Set up global scroll scrub for the background 3D shapes
   useEffect(() => {
     const ctx = gsap.context(() => {
       const shapes = document.querySelectorAll('.parallax-shape');
+      
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.5, // Sync scrub across all background elements
+        }
+      });
+
       shapes.forEach((shape) => {
         const depth = parseFloat(shape.getAttribute('data-depth')) || 0.5;
         
-        gsap.to(shape, {
-          // The deeper the item, the more negative 'y' it translates (parallax)
-          y: () => -(document.body.scrollHeight - window.innerHeight) * depth * 0.5,
+        // Use pre-calculated document height for better performance
+        const scrollRange = (document.body.scrollHeight - window.innerHeight);
+
+        tl.to(shape, {
+          y: -scrollRange * depth * 0.2, // Reduced intensity
           ease: 'none',
-          scrollTrigger: {
-            trigger: document.body,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1,
-          },
-        });
+        }, 0);
       });
     });
     return () => ctx.revert();
@@ -107,13 +130,13 @@ export default function ParticleBackground() {
       <Canvas
         camera={{ position: [0, 0, 8], fov: 60 }}
         dpr={[1, 1.5]}
-        gl={{ antialias: false, alpha: true }}
+        gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
       >
         <color attach="background" args={['#030712']} />
         <fog attach="fog" args={['#030712', 10, 28]} />
         <ambientLight intensity={0.5} />
         <directionalLight position={[5, 5, 5]} intensity={0.5} />
-        <Particles count={400} />
+        <Particles count={200} />
       </Canvas>
 
       {/* Global 3D Parallax Shapes */}

@@ -23,8 +23,7 @@ const skillsRow2 = [
   { name: 'Scikit-learn', icon: 'devicon-python-plain' },
   { name: 'OpenCV', icon: 'devicon-opencv-plain' },
   { name: 'Django', icon: 'devicon-django-plain' },
-  { name: 'Flask', icon: 'devicon-flask-original' },
-  { name: 'Streamlit', icon: 'devicon-python-plain' },
+  { name: 'Jetpack Compose', icon: 'devicon-android-plain' },
 ];
 
 const skillsRow3 = [
