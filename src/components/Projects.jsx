@@ -9,23 +9,23 @@ gsap.registerPlugin(ScrollTrigger);
 const projects = [
   {
     id: 1,
-    title: 'CREDIT CARD FRAUD DETECTION',
-    subtitle: 'Supervised ML Model',
-    description: 'Developed a supervised ML fraud detection model using the Kaggle dataset. Implemented PCA feature analysis and compared Logistic Regression and Decision Tree models to prioritize recall over accuracy, achieving 91% recall.',
-    tags: ['Python', 'Scikit-learn', 'Machine Learning', 'PCA'],
+    title: 'SPAM CLASSIFIER',
+    subtitle: 'NLP & SVM Web App',
+    description: 'Developed an NLP-based Spam Classification system using TF-IDF vectorization that detects if a message is Spam or Ham. Combined and preprocessed multiple datasets (Email, SMS, Phishing) for model training. Achieved an F1 score of 91.46% using Support Vector Machine (SVM) and deployed an interactive Streamlit web application for real-time predictions.',
+    tags: ['Python', 'NLTK', 'spaCy', 'Streamlit', 'SVM', 'NLP'],
     number: '01',
     link: 'https://github.com/aryanchand227',
-    date: 'Dec 2025',
+    date: 'Apr 2026 - May 2026',
   },
   {
     id: 2,
-    title: 'UNIVERSITY PORTAL',
-    subtitle: 'Django Full-Stack System',
-    description: 'Built a role-based university portal using the Django framework following MVT architecture. Features student/teacher dashboards for attendance, CGPA viewing, and timetable management using Django ORM and Foreign Key relationships.',
-    tags: ['Django', 'Python', 'MySQL', 'Full-Stack'],
+    title: 'CREDIT CARD FRAUD DETECTION',
+    subtitle: 'Supervised ML Model',
+    description: 'Developed a supervised ML fraud detection model using the Kaggle Credit Card Fraud dataset (200,000) with high class imbalance (<1% fraud). Worked with anonymized PCA features, compared Logistic Regression and Decision Tree models to prioritize recall, and achieved 91% recall using Logistic Regression.',
+    tags: ['Python', 'Scikit-learn', 'Machine Learning', 'PCA', 'Logistic Regression'],
     number: '02',
     link: 'https://github.com/aryanchand227',
-    date: 'May 2026',
+    date: 'Oct 2025 - Dec 2025',
   },
 ];
 
@@ -33,12 +33,12 @@ const training = [
   {
     id: 3,
     title: 'ML SUMMER TRAINING',
-    subtitle: 'Applied Data Structures',
-    description: 'Intensive training focusing on systematic problem-solving and mapping real-world problems to known techniques. Gained hands-on experience with major data structures and expert reasoning pipelines.',
-    tags: ['Data Structures', 'ML Pipelines', 'Algorithms'],
+    subtitle: 'Applied Data Structures & Logic',
+    description: 'Intensive training focusing on systematic problem-solving, breaking complex tasks into components, and mapping real-world problems to known techniques. Gained hands-on experience with major data structures and solved interview-style problems using expert reasoning.',
+    tags: ['Data Structures', 'ML Pipelines', 'Algorithms', 'Problem-Solving'],
     number: '01',
     link: 'https://drive.google.com/file/d/1i9F29GBBm5pFcewsrJEu97ZmnIJPNqqJ/view?usp=sharing',
-    date: 'Aug 2025',
+    date: 'Jun 2025 - Aug 2025',
   },
 ];
 
@@ -51,7 +51,7 @@ const certificates = [
     tags: ['Regression', 'Classification', 'Optimization'],
     number: '01',
     link: 'https://www.coursera.org/account/accomplishments/verify/9969SOAH62W3',
-    date: 'Jul 2025',
+    date: 'May 2025 - Jul 2025',
   },
   {
     id: 5,
@@ -61,17 +61,17 @@ const certificates = [
     tags: ['Neural Networks', 'PyTorch', 'Deep Learning'],
     number: '02',
     link: 'https://www.coursera.org/account/accomplishments/verify/XHIAWP3L4ORJ',
-    date: 'Mar 2026',
+    date: 'Jan 2026 - Mar 2026',
   },
   {
     id: 6,
-    title: 'UNSUPERVISED LEARNING & RECOMMENDER SYSTEMS',
+    title: 'UNSUPERVISED LEARNING, RECOMMENDERS, REINFORCEMENT',
     subtitle: 'DeepLearning.AI Certificate',
-    description: 'Focused on unsupervised learning techniques including clustering, anomaly detection, and building content-based and collaborative filtering recommendation systems.',
-    tags: ['Clustering', 'Recommenders', 'Anomaly Detection'],
+    description: 'Focused on unsupervised learning techniques including clustering, anomaly detection, recommender systems (collaborative filtering & content-based), and reinforcement learning.',
+    tags: ['Clustering', 'Recommenders', 'Reinforcement Learning'],
     number: '03',
     link: 'https://www.coursera.org/account/accomplishments/verify/I5FQVJG42UUH',
-    date: 'Sep 2025',
+    date: 'Aug 2025 - Sep 2025',
   },
 ];
 

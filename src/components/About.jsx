@@ -153,7 +153,7 @@ export default function About() {
           <div className="about-card-icon"><GraduationCap size={28} /></div>
           <div className="about-card-label">Education</div>
           <div className="about-card-value">B.Tech CSE</div>
-          <div className="about-card-sub">AI & ML — LPU, Phagwara</div>
+          <div className="about-card-sub">CGPA: 6.94 — LPU, Punjab</div>
         </div>
 
         <div className="about-card glass-strong">

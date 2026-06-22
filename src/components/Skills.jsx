@@ -14,6 +14,7 @@ const skillsRow1 = [
   { name: 'C', icon: 'devicon-c-plain' },
   { name: 'Kotlin', icon: 'devicon-kotlin-plain' },
   { name: 'MySQL', icon: 'devicon-mysql-plain' },
+  { name: 'Flask', icon: 'devicon-flask-original' },
 ];
 
 const skillsRow2 = [
@@ -21,9 +22,10 @@ const skillsRow2 = [
   { name: 'TensorFlow', icon: 'devicon-tensorflow-original' },
   { name: 'Keras', icon: 'devicon-keras-plain' },
   { name: 'Scikit-learn', icon: 'devicon-python-plain' },
-  { name: 'OpenCV', icon: 'devicon-opencv-plain' },
+  { name: 'NLTK', icon: 'devicon-python-plain' },
+  { name: 'spaCy', icon: 'devicon-python-plain' },
+  { name: 'Streamlit', icon: 'devicon-python-plain' },
   { name: 'Django', icon: 'devicon-django-plain' },
-  { name: 'Jetpack Compose', icon: 'devicon-android-plain' },
 ];
 
 const skillsRow3 = [
@@ -31,6 +33,7 @@ const skillsRow3 = [
   { name: 'Git', icon: 'devicon-git-plain' },
   { name: 'GitHub', icon: 'devicon-github-original' },
   { name: 'Kaggle', icon: 'devicon-kaggle-plain' },
+  { name: 'Linux', icon: 'devicon-linux-plain' },
   { name: 'IntelliJ', icon: 'devicon-intellij-plain' },
   { name: 'Android Studio', icon: 'devicon-androidstudio-plain' },
 ];
