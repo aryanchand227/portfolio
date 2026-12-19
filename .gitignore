@@ -7,19 +7,49 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & Build Output
 node_modules
 dist
 dist-ssr
-*.local
+coverage
+.vercel
+
+# Environment Variables & Secrets (never commit real credentials)
 .env
 .env.*
 !.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*.keystore
+secrets.*
+*secret*.json
+*credentials*.json
+*service-account*.json
+*serviceAccount*.json
+id_rsa*
+id_ed25519*
 
-# Editor directories and files
+# Local Databases, Backups & Temp Files
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.tmp
+*.temp
+*.swp
+
+# Editor & OS Files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
+desktop.ini
 *.suo
 *.ntvs*
 *.njsproj

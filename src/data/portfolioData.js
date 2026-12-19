@@ -9,7 +9,7 @@ export const PROFILE = {
     "I'm a Computer Science engineering student passionate about building intelligent applications using Machine Learning, Deep Learning, NLP, and Agentic AI.",
   availability: 'Open to AI/ML Internships & Roles',
   location: 'Hyderabad & Punjab, India',
-  resumeUrl: '/ARYANCV.pdf',
+  resumeUrl: '/ARYANCV3.pdf',
   email: 'aryanthangudu@gmail.com',
   githubUrl: 'https://github.com/aryanchand227',
   githubHandle: '@aryanchand227',
