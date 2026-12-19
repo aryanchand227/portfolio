@@ -274,9 +274,6 @@ function ProjectCard({ project }) {
         <div className="project-meta-left">
           <span className="project-num">{project.number}</span>
           <span className="project-category-badge">{project.category}</span>
-          {project.sourceNote && (
-            <span className="project-source-note">{project.sourceNote}</span>
-          )}
         </div>
         <div className="project-duration">
           <Clock size={13} />
@@ -372,28 +369,17 @@ function ProjectCard({ project }) {
                 </span>
               )}
 
-              {project.visualType === 'classifier' && (
-                project.links.model ? (
-                  <a
-                    href={project.links.model}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost project-action-btn"
-                  >
-                    <Sparkles size={14} />
-                    <span>HF Model</span>
-                    <ExternalLink size={12} />
-                  </a>
-                ) : (
-                  <span
-                    className="btn btn-placeholder"
-                    role="note"
-                    title="Placeholder: add the verified Hugging Face Hub model URL in src/data/portfolioData.js"
-                  >
-                    <Sparkles size={14} />
-                    <span>HF Hub · URL Pending</span>
-                  </span>
-                )
+              {project.visualType === 'classifier' && project.links.model && (
+                <a
+                  href={project.links.model}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost project-action-btn"
+                >
+                  <Sparkles size={14} />
+                  <span>HF Model</span>
+                  <ExternalLink size={12} />
+                </a>
               )}
             </div>
 

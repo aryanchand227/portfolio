@@ -27,7 +27,7 @@ export const ABOUT = {
     {
       label: 'Education',
       value: 'B.Tech CSE',
-      detail: 'Lovely Professional University · CGPA 7.00',
+      detail: 'Lovely Professional University · CGPA 7.10',
     },
     {
       label: 'Core Focus',
@@ -93,9 +93,8 @@ export const PROJECTS = [
     ],
     deployment: 'Frontend on Vercel · Backend on Render',
     links: {
-      // TODO: Replace `null` with verified repository & deployment URLs
-      github: null,
-      demo: null,
+      github: 'https://github.com/aryanchand227/Multi-agent-Traveler-plan',
+      demo: 'https://multi-agent-traveler-plan.vercel.app/',
       model: null,
     },
   },
@@ -137,8 +136,8 @@ export const PROJECTS = [
     deployment: 'Streamlit Web App · Hugging Face Hub',
     links: {
       github: 'https://github.com/aryanchand227/Spam-classifier',
-      // TODO: Replace `null` with verified Streamlit app and Hugging Face Hub model URLs
-      demo: null,
+      demo: 'https://spam-classifier-w.streamlit.app/',
+      // Optional: set verified Hugging Face Hub model URL to display an HF Model button
       model: null,
     },
   },
@@ -149,7 +148,6 @@ export const PROJECTS = [
     category: 'Agentic AI / Security Analytics',
     duration: 'Oct 2026 – Nov 2026',
     featured: true,
-    sourceNote: 'Included from latest resume',
     visualType: 'sentinel',
     description:
       'Built a conversational SIEM assistant using FastAPI and LangGraph, integrating Groq LLMs to convert natural-language queries into structured specifications validated with Pydantic.',
@@ -184,9 +182,8 @@ export const PROJECTS = [
     ],
     deployment: 'Full-Stack Dashboard + FastAPI Backend',
     links: {
-      // TODO: Replace `null` with verified repository & deployment URLs
-      github: null,
-      demo: null,
+      github: 'https://github.com/aryanchand227/SENTINEL-AI',
+      demo: 'https://sentinel-ai-murex-tau.vercel.app/',
       model: null,
     },
   },
@@ -305,7 +302,7 @@ export const EDUCATION = [
     institution: 'Lovely Professional University',
     location: 'Punjab, India',
     program: 'Bachelor of Technology — Computer Science and Engineering',
-    score: 'CGPA: 7.00',
+    score: 'CGPA: 7.10',
     status: 'Current',
   },
   {
