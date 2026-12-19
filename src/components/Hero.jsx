@@ -1,207 +1,227 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDownRight, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 import './Hero.css';
-
-gsap.registerPlugin(ScrollTrigger);
-
-const floatingTags = [
-  { text: '🐍 Python', top: '15%', left: '8%', delay: 0 },
-  { text: '☕ Java', top: '22%', right: '12%', delay: 0.5 },
-  { text: '💻 C++', bottom: '30%', left: '5%', delay: 1.2 },
-  { text: '📱 Kotlin', bottom: '22%', right: '6%', delay: 0.8 },
-  { text: '🧬 C', top: '55%', left: '15%', delay: 1.5 },
-  { text: '🗄️ MySQL', top: '50%', right: '18%', delay: 2.0 },
-];
 
 export default function Hero() {
   const sectionRef = useRef(null);
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
-  const blobFilterRef = useRef(null);
+  const orbitRef = useRef(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const ctx = gsap.context(() => {
-      // Title drops in with bounce on load
-      gsap.from('.hero-bounce-target', {
-        y: 120,
+      gsap.from('.hero-enter', {
+        y: 26,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.hero-orbital-art', {
+        scale: 0.92,
         opacity: 0,
         duration: 1.2,
-        ease: 'back.out(1.7)',
-        stagger: 0.15,
-        delay: 0.3,
-      });
-
-      // Subtitle floats up
-      gsap.from(subtitleRef.current, {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        delay: 0.8,
-      });
-
-      // Floating tags bounce in one by one and float continuously
-      const tagWrappers = sectionRef.current.querySelectorAll('.hero-scatter-wrapper');
-      
-      tagWrappers.forEach((wrapper, i) => {
-        const innerTag = wrapper.querySelector('.hero-float-tag');
-        
-        // Initial entrance bounce
-        gsap.from(innerTag, {
-          scale: 0,
-          opacity: 0,
-          rotation: gsap.utils.random(-20, 20),
-          duration: 0.6,
-          ease: 'back.out(2)',
-          delay: 1 + i * 0.2,
-        });
-
-        // Continuous floating
-        gsap.to(innerTag, {
-          y: gsap.utils.random(-12, 12),
-          x: gsap.utils.random(-8, 8),
-          rotation: gsap.utils.random(-5, 5),
-          duration: gsap.utils.random(3, 5),
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          delay: i * 0.3,
-        });
-      });
-
-      // ==============================================
-      // SCROLL: Title comes TOWARD the screen
-      // + blurs heavily while scaling up massively
-      // to pass "beyond the screen"
-      // ==============================================
-      
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1, // Smooth scrub so it reverses perfectly on scroll up
-        }
-      });
-
-      // Force hardware acceleration
-      gsap.set(titleRef.current, { willChange: 'transform, filter, opacity' });
-
-      tl.to(titleRef.current, {
-        scale: 12, // Reduced from 25 to 12 to prevent extreme layout recalculation glitches
-        y: 200, 
-        filter: 'blur(10px)', 
-        ease: 'power2.in', 
-      }, 0)
-      .to(titleRef.current, {
-        opacity: 0, 
-        ease: 'power4.in',
-      }, 0.5); 
-
-      // Tags and Status scatter away on scroll (outer wrapper decoupling)
-      tagWrappers.forEach((wrapper) => {
-        gsap.to(wrapper, {
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: '55% top',
-            scrub: 1,
-            overwrite: 'auto', // Ensure no conflicts
-          },
-          x: gsap.utils.random(-250, 250),
-          y: gsap.utils.random(-180, 180),
-          opacity: 0,
-          scale: 0.4,
-          rotation: gsap.utils.random(-40, 40),
-        });
-      });
-
-      // Status bubble flies away
-      gsap.to('.hero-status-wrapper', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '40% top',
-          scrub: 1,
-        },
-        y: -100,
-        opacity: 0,
-        scale: 0.8,
-      });
-
-      // Subtitle rushes forward
-      gsap.to(subtitleRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '55% top',
-          scrub: 1,
-        },
-        scale: 1.8,
-        opacity: 0,
-        filter: 'blur(10px)',
+        ease: 'power2.out',
+        delay: 0.15,
+        clearProps: 'transform,opacity',
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const handleMouseMove = (e) => {
+      if (!orbitRef.current) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 14;
+      gsap.to(orbitRef.current, {
+        x,
+        y,
+        duration: 1.2,
+        ease: 'power2.out',
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      ctx.revert();
+    };
   }, []);
 
   return (
-    <section ref={sectionRef} className="hero-section section" id="hero">
-      {/* Floating status */}
-      <div className="hero-status-wrapper" style={{ position: 'absolute', top: '12%', left: '50%', transform: 'translateX(-50%)', zIndex: 10 }}>
-        <div className="hero-status">
-          <div className="hero-status-dot" />
-          <span>Available for work</span>
-          <span className="hero-status-divider">·</span>
-          <span>B.Tech CSE — AI & ML</span>
+    <section ref={sectionRef} className="hero-section" id="hero">
+      {/* Subtle abstract cosmic orbital background visual (no profile photo) */}
+      <div className="hero-orbital-wrap" aria-hidden="true">
+        <div ref={orbitRef} className="hero-orbital-art">
+          <svg
+            viewBox="0 0 640 640"
+            fill="none"
+            className="hero-orbital-svg"
+          >
+            <defs>
+              <linearGradient id="orbit-grad-1" x1="0" y1="0" x2="640" y2="640" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#4D8DFF" stopOpacity="0.45" />
+                <stop offset="50%" stopColor="#8B5CF6" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#67E8F9" stopOpacity="0.12" />
+              </linearGradient>
+              <linearGradient id="orbit-grad-2" x1="640" y1="0" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#67E8F9" stopOpacity="0.35" />
+                <stop offset="60%" stopColor="#4D8DFF" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.06" />
+              </linearGradient>
+              <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#4D8DFF" stopOpacity="0.22" />
+                <stop offset="45%" stopColor="#8B5CF6" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="#05070D" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="320" cy="320" r="210" fill="url(#core-glow)" />
+
+            {/* Concentric precision rings */}
+            <g className="orbit-ring-slow">
+              <circle
+                cx="320"
+                cy="320"
+                r="268"
+                stroke="url(#orbit-grad-1)"
+                strokeWidth="1"
+                strokeDasharray="4 10"
+              />
+              <circle cx="320" cy="52" r="3.5" fill="#67E8F9" />
+              <circle cx="588" cy="320" r="2.5" fill="#4D8DFF" />
+              <circle cx="130" cy="509" r="2.5" fill="#8B5CF6" />
+            </g>
+
+            {/* Tilted orbital ellipse A */}
+            <g className="orbit-ring-medium">
+              <ellipse
+                cx="320"
+                cy="320"
+                rx="235"
+                ry="96"
+                transform="rotate(-24 320 320)"
+                stroke="url(#orbit-grad-1)"
+                strokeWidth="1.15"
+              />
+              <circle cx="534" cy="225" r="4" fill="#4D8DFF" />
+              <circle cx="106" cy="415" r="3" fill="#67E8F9" opacity="0.85" />
+            </g>
+
+            {/* Tilted orbital ellipse B */}
+            <g className="orbit-ring-reverse">
+              <ellipse
+                cx="320"
+                cy="320"
+                rx="208"
+                ry="84"
+                transform="rotate(34 320 320)"
+                stroke="url(#orbit-grad-2)"
+                strokeWidth="1"
+              />
+              <circle cx="492" cy="436" r="3.5" fill="#8B5CF6" />
+              <circle cx="148" cy="204" r="2.5" fill="#F8FAFC" opacity="0.8" />
+            </g>
+
+            {/* Subtle inner neural constellation */}
+            <g opacity="0.55">
+              <line x1="252" y1="268" x2="320" y2="232" stroke="#4D8DFF" strokeOpacity="0.35" strokeWidth="0.8" />
+              <line x1="320" y1="232" x2="394" y2="282" stroke="#8B5CF6" strokeOpacity="0.35" strokeWidth="0.8" />
+              <line x1="394" y1="282" x2="362" y2="386" stroke="#67E8F9" strokeOpacity="0.3" strokeWidth="0.8" />
+              <line x1="362" y1="386" x2="262" y2="372" stroke="#4D8DFF" strokeOpacity="0.3" strokeWidth="0.8" />
+              <line x1="262" y1="372" x2="252" y2="268" stroke="#8B5CF6" strokeOpacity="0.3" strokeWidth="0.8" />
+              <line x1="252" y1="268" x2="362" y2="386" stroke="#4D8DFF" strokeOpacity="0.18" strokeWidth="0.7" />
+              <line x1="394" y1="282" x2="262" y2="372" stroke="#8B5CF6" strokeOpacity="0.18" strokeWidth="0.7" />
+              <circle cx="252" cy="268" r="3" fill="#4D8DFF" />
+              <circle cx="320" cy="232" r="2.5" fill="#67E8F9" />
+              <circle cx="394" cy="282" r="3" fill="#8B5CF6" />
+              <circle cx="362" cy="386" r="2.5" fill="#67E8F9" />
+              <circle cx="262" cy="372" r="2.5" fill="#4D8DFF" />
+            </g>
+
+            {/* Inner horizon circle */}
+            <circle
+              cx="320"
+              cy="320"
+              r="118"
+              stroke="rgba(148, 163, 184, 0.14)"
+              strokeWidth="1"
+            />
+          </svg>
         </div>
       </div>
 
-      {/* Floating tag pills (decoupled inner/outer) */}
-      {floatingTags.map((tag, i) => (
-        <div
-          key={i}
-          className="hero-scatter-wrapper"
-          style={{
-            position: 'absolute',
-            top: tag.top,
-            bottom: tag.bottom,
-            left: tag.left,
-            right: tag.right,
-            zIndex: 5,
-          }}
-        >
-          <div className="hero-float-tag">
-            {tag.text}
-          </div>
+      {/* Main Typography-Driven Content */}
+      <div className="hero-inner">
+        <div className="hero-status-pill hero-enter">
+          <span className="hero-status-dot" aria-hidden="true" />
+          <span>{PROFILE.availability}</span>
         </div>
-      ))}
 
-      {/* Main title */}
-      <div ref={titleRef} className="hero-title-container">
-        <h1 className="hero-title hero-bounce-target">
-          <span className="hero-title-line">ARYAN</span>
-          <span className="hero-title-line hero-title-second">CHAND</span>
+        <h1 className="hero-name hero-enter">
+          <span>ARYAN </span>
+          <span className="text-gradient">CHAND</span>
         </h1>
 
-        <div className="hero-subtitle-inline hero-bounce-target">
-          <span className="text-accent">MACHINE LEARNING</span>
-          <span className="hero-year">© 2026</span>
+        <p className="hero-role hero-enter">{PROFILE.roleLine}</p>
+
+        <h2 className="hero-headline hero-enter">{PROFILE.headline}</h2>
+
+        <p className="hero-description hero-enter">{PROFILE.heroDescription}</p>
+
+        <div className="hero-cta-row hero-enter">
+          <a href="#projects" className="btn btn-primary">
+            <span>View Projects</span>
+            <ArrowDownRight size={17} />
+          </a>
+          <a href={PROFILE.resumeUrl} download className="btn btn-secondary">
+            <Download size={16} />
+            <span>Download Resume</span>
+          </a>
+        </div>
+
+        <div className="hero-socials hero-enter">
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-social-link"
+            aria-label="GitHub profile"
+          >
+            <Github size={16} />
+            <span>GitHub</span>
+          </a>
+          <span className="hero-social-sep" aria-hidden="true" />
+          <a
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-social-link"
+            aria-label="LinkedIn profile"
+          >
+            <Linkedin size={16} />
+            <span>LinkedIn</span>
+          </a>
+          <span className="hero-social-sep" aria-hidden="true" />
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="hero-social-link"
+            aria-label="Send email"
+          >
+            <Mail size={16} />
+            <span>{PROFILE.email}</span>
+          </a>
         </div>
       </div>
 
-      {/* Subtitle */}
-      <div ref={subtitleRef} className="hero-subtitle">
-        <p>B.Tech Computer Science & Engineering — AI & Machine Learning Specialization</p>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="hero-scroll-indicator">
-        <div className="hero-scroll-bounce">↓</div>
-        <span>scroll to explore</span>
-      </div>
+      {/* Scroll Indicator */}
+      <a href="#about" className="hero-scroll-cue" aria-label="Scroll to About section">
+        <span className="hero-scroll-line" aria-hidden="true" />
+        <span className="hero-scroll-label">Scroll to explore</span>
+      </a>
     </section>
   );
 }

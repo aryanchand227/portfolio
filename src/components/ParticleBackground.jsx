@@ -1,68 +1,139 @@
-import React, { useRef, useMemo, useEffect } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './ParticleBackground.css';
 
-gsap.registerPlugin(ScrollTrigger);
+function createStarTexture() {
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
 
+  const gradient = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size / 2
+  );
+  gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  gradient.addColorStop(0.28, 'rgba(240, 246, 255, 0.85)');
+  gradient.addColorStop(0.6, 'rgba(130, 175, 255, 0.18)');
+  gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
 
-/* Tiny sparkle particles */
-function Particles({ count = 300 }) {
-  const mesh = useRef();
-  const mousePos = useRef({ x: 0, y: 0 });
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
 
-  React.useEffect(() => {
-    const handleMouse = (e) => {
-      mousePos.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      mousePos.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+function createSeededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state += 0x6d2b79f5;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function Starfield({ count = 950, reducedMotion = false }) {
+  const pointsRef = useRef(null);
+  const targetRef = useRef({ x: 0, y: 0 });
+  const scrollRef = useRef(0);
+
+  const starTexture = useMemo(() => createStarTexture(), []);
+
+  useEffect(() => {
+    return () => {
+      starTexture.dispose();
     };
-    window.addEventListener('mousemove', handleMouse);
-    return () => window.removeEventListener('mousemove', handleMouse);
+  }, [starTexture]);
+
+  useEffect(() => {
+    const onMouseMove = (e) => {
+      targetRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
+    };
+    const onScroll = () => {
+      scrollRef.current = window.scrollY || 0;
+    };
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
-  const [positions, colors, sizes] = useMemo(() => {
+  const { positions, colors } = useMemo(() => {
+    const rand = createSeededRandom(20260419);
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const siz = new Float32Array(count);
+
+    const palette = [
+      new THREE.Color('#F8FAFC'), // Crisp white star
+      new THREE.Color('#DBEAFE'), // Ice white-blue
+      new THREE.Color('#4D8DFF'), // Electric blue
+      new THREE.Color('#8B5CF6'), // Cosmic violet
+      new THREE.Color('#67E8F9'), // Soft cyan
+    ];
 
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 30;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 30;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+      // Distribute stars in a wide spherical shell around the camera
+      const radius = 12 + rand() * 44;
+      const theta = rand() * Math.PI * 2;
+      const phi = Math.acos(2 * rand() - 1);
 
-      const r = Math.random();
-      if (r < 0.5) {
-        // Deep Blue
-        col[i * 3] = 0.1; col[i * 3 + 1] = 0.3; col[i * 3 + 2] = 1.0;
-      } else if (r < 0.8) {
-        // Cyan
-        col[i * 3] = 0.0; col[i * 3 + 1] = 0.7; col[i * 3 + 2] = 0.9;
-      } else {
-        // Light Blue/White
-        col[i * 3] = 0.6; col[i * 3 + 1] = 0.8; col[i * 3 + 2] = 1.0;
-      }
+      pos[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+      pos[i * 3 + 2] = -Math.abs(radius * Math.cos(phi)) * 0.85 + 8;
 
-      siz[i] = Math.random() * 1.8 + 0.3;
+      const r = rand();
+      const tint =
+        r < 0.56
+          ? palette[0]
+          : r < 0.74
+          ? palette[1]
+          : r < 0.86
+          ? palette[2]
+          : r < 0.94
+          ? palette[3]
+          : palette[4];
+
+      const brightness = 0.55 + rand() * 0.45;
+      col[i * 3] = tint.r * brightness;
+      col[i * 3 + 1] = tint.g * brightness;
+      col[i * 3 + 2] = tint.b * brightness;
     }
-    return [pos, col, siz];
+
+    return { positions: pos, colors: col };
   }, [count]);
 
-  useFrame((state) => {
-    if (!mesh.current) return;
-    const time = state.clock.getElapsedTime();
+  useFrame((state, delta) => {
+    if (!pointsRef.current) return;
+    if (reducedMotion) return;
 
-     mesh.current.rotation.y = time * 0.006 + mousePos.current.x * 0.02;
-    mesh.current.rotation.x = time * 0.004 + mousePos.current.y * 0.01;
+    const dt = Math.min(delta, 0.05);
+    const t = state.clock.getElapsedTime();
 
-    // Remove per-particle position updates for better performance
-    // mesh.current.geometry.attributes.position.needsUpdate = true;
+    const desiredRotY = t * 0.014 + targetRef.current.x * 0.035;
+    const desiredRotX =
+      Math.sin(t * 0.05) * 0.02 +
+      targetRef.current.y * 0.025 +
+      scrollRef.current * 0.00008;
+
+    pointsRef.current.rotation.y += (desiredRotY - pointsRef.current.rotation.y) * Math.min(1, dt * 2.2);
+    pointsRef.current.rotation.x += (desiredRotX - pointsRef.current.rotation.x) * Math.min(1, dt * 2.2);
   });
 
   return (
-    <points ref={mesh}>
+    <points ref={pointsRef}>
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
@@ -76,79 +147,50 @@ function Particles({ count = 300 }) {
           array={colors}
           itemSize={3}
         />
-        <bufferAttribute
-          attach="attributes-size"
-          count={count}
-          array={sizes}
-          itemSize={1}
-        />
       </bufferGeometry>
       <pointsMaterial
-        size={0.035}
+        map={starTexture}
+        size={0.22}
         vertexColors
         transparent
-        opacity={0.4}
+        opacity={0.85}
         sizeAttenuation
         depthWrite={false}
+        blending={THREE.AdditiveBlending}
       />
     </points>
   );
 }
 
 export default function ParticleBackground() {
-  // Set up global scroll scrub for the background 3D shapes
+  const [reducedMotion, setReducedMotion] = useState(false);
+
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const shapes = document.querySelectorAll('.parallax-shape');
-      
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: document.body,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.5, // Sync scrub across all background elements
-        }
-      });
-
-      shapes.forEach((shape) => {
-        const depth = parseFloat(shape.getAttribute('data-depth')) || 0.5;
-        
-        // Use pre-calculated document height for better performance
-        const scrollRange = (document.body.scrollHeight - window.innerHeight);
-
-        tl.to(shape, {
-          y: -scrollRange * depth * 0.2, // Reduced intensity
-          ease: 'none',
-        }, 0);
-      });
-    });
-    return () => ctx.revert();
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
   return (
-    <div className="particle-bg">
+    <div className="cosmic-bg" aria-hidden="true">
+      {/* Subtle static deep-space nebula gradients */}
+      <div className="nebula-layer" />
+      <div className="cosmic-grid-overlay" />
+
+      {/* Three.js multi-depth starfield */}
       <Canvas
-        camera={{ position: [0, 0, 8], fov: 60 }}
+        camera={{ position: [0, 0, 12], fov: 55 }}
         dpr={[1, 1.5]}
         gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
       >
-        <color attach="background" args={['#030712']} />
-        <fog attach="fog" args={['#030712', 10, 28]} />
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={0.5} />
-        <Particles count={200} />
+        <fog attach="fog" args={['#05070D', 18, 60]} />
+        <Starfield count={900} reducedMotion={reducedMotion} />
       </Canvas>
 
-      {/* Global 3D Parallax Shapes */}
-      <div className="parallax-layer">
-        <div className="parallax-shape shape-orb" data-depth="0.4" style={{ top: '10vh', left: '-5vw' }}></div>
-        <div className="parallax-shape shape-ring" data-depth="0.8" style={{ top: '80vh', right: '10vw' }}></div>
-        <div className="parallax-shape shape-capsule" data-depth="1.2" style={{ top: '150vh', left: '15vw' }}></div>
-        <div className="parallax-shape shape-giant" data-depth="0.2" style={{ top: '220vh', right: '-15vw' }}></div>
-        <div className="parallax-shape shape-orb" data-depth="0.6" style={{ top: '350vh', left: '50vw', transform: 'scale(0.6)' }}></div>
-        <div className="parallax-shape shape-ring" data-depth="1.5" style={{ top: '480vh', left: '-5vw', transform: 'scale(0.8)' }}></div>
-        <div className="parallax-shape shape-capsule" data-depth="0.9" style={{ top: '600vh', right: '20vw', transform: 'scale(1.2)' }}></div>
-      </div>
+      {/* Subtle bottom vignette to anchor content readability */}
+      <div className="cosmic-vignette" />
     </div>
   );
 }

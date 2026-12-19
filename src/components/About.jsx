@@ -1,166 +1,176 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { GraduationCap, MapPin, Cpu, Trophy, Eye, Download } from 'lucide-react';
+import {
+  Cpu,
+  Download,
+  ExternalLink,
+  GraduationCap,
+  Layers,
+  Trophy,
+} from 'lucide-react';
+import { ABOUT, PROFILE } from '../data/portfolioData';
 import './About.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const HIGHLIGHT_ICONS = [GraduationCap, Cpu, Layers, Trophy];
+
+const SYSTEM_TELEMETRY = [
+  { key: 'ROLE', value: 'AI / ML Engineer' },
+  { key: 'DEGREE', value: 'B.Tech CSE · LPU' },
+  { key: 'DOMAINS', value: 'LLMs · NLP · Agentic AI' },
+  { key: 'BASE', value: 'Hyderabad & Punjab, IN' },
+];
+
 export default function About() {
   const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-  const text1Ref = useRef(null);
-  const text2Ref = useRef(null);
-  const imageRef = useRef(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const ctx = gsap.context(() => {
-      gsap.from(headingRef.current, {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', end: 'top 50%', scrub: 1 },
-        x: -60,
+      gsap.from('.about-reveal', {
+        y: 28,
         opacity: 0,
-      });
-
-      // Word-by-word cloud reveal — paragraph 1
-      const words1 = text1Ref.current.querySelectorAll('.word');
-      gsap.fromTo(words1, 
-        { y: 30, opacity: 0, filter: 'blur(4px)' },
-        {
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 60%', end: 'top 20%', scrub: 1 },
-          y: 0,
-          opacity: 1,
-          filter: 'blur(0px)',
-          stagger: 0.05,
-        }
-      );
-
-      // Word-by-word cloud reveal — paragraph 2
-      const words2 = text2Ref.current.querySelectorAll('.word');
-      gsap.fromTo(words2, 
-        { y: 30, opacity: 0, filter: 'blur(4px)' },
-        {
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 50%', end: 'top 10%', scrub: 1 },
-          y: 0,
-          opacity: 1,
-          filter: 'blur(0px)',
-          stagger: 0.05,
-        }
-      );
-
-      // Image reveal
-      gsap.from(imageRef.current, {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 55%' },
-        scale: 0.85,
-        opacity: 0,
-        rotation: 4,
-        y: 40,
-        duration: 1.2,
-        ease: 'back.out(1.5)',
-      });
-
-      // Cards pop in with bounce
-      const cards = sectionRef.current.querySelectorAll('.about-card');
-      cards.forEach((card, i) => {
-        gsap.from(card, {
-          scrollTrigger: { trigger: card, start: 'top 85%' },
-          y: 50,
-          opacity: 0,
-          scale: 0.9,
-          rotation: gsap.utils.random(-3, 3),
-          duration: 0.7,
-          ease: 'back.out(1.7)',
-          delay: i * 0.1,
-        });
-
-        // Gentle float
-        gsap.to(card, {
-          y: gsap.utils.random(-4, 4),
-          duration: gsap.utils.random(3, 5),
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          delay: i * 0.5,
-        });
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
       });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  const paragraph1 = "I am Aryan Chand, a Computer Science & Engineering student at Lovely Professional University specializing in AI, Machine Learning, and Android Development. I bridge the gap between complex intelligent systems and seamless mobile experiences, focusing on building robust applications that solve real-world problems.";
-  const paragraph2 = "My approach is driven by 'Craftsmanship through Code' — the ideal that every system, whether it's an ML pipeline or a mobile app, should be intuitive, transparent, and efficient. I aim to create impactful technology by combining the power of data intelligence with the accessibility of modern mobile platforms.";
-
-  const words1 = paragraph1.split(' ');
-  const words2 = paragraph2.split(' ');
-
   return (
     <section ref={sectionRef} className="section section-divider about-section" id="about">
-      <div className="text-mono" style={{ marginBottom: '1rem' }}>01 // About</div>
-
-      <div ref={headingRef} className="accent-bar about-heading">
-        <h2 className="text-section-title">
-          <span className="text-accent">Who</span> am I? 👋
-        </h2>
-      </div>
-
-      <div className="about-grid">
-        <div className="about-text-column">
-          <div ref={text1Ref} className="about-text word-reveal">
-            {words1.map((word, i) => (
-              <span key={i} className="word">{word}</span>
-            ))}
+      <div className="section-inner">
+        <div className="section-header about-reveal">
+          <div className="section-eyebrow">
+            <span className="section-eyebrow-line" />
+            <span>01 // About</span>
           </div>
-
-          <div ref={text2Ref} className="about-text about-text-second word-reveal">
-            {words2.map((word, i) => (
-              <span key={`p2-${i}`} className="word">{word}</span>
-            ))}
-          </div>
-          <div className="about-cv-actions">
-            <a href="/ARYANCV.pdf" target="_blank" rel="noopener noreferrer" className="magnetic-btn cv-btn">
-              <Eye size={18} />
-              <span>View CV</span>
-            </a>
-            <a href="/ARYANCV.pdf" download className="magnetic-btn cv-btn cv-download">
-              <Download size={18} />
-              <span>Download</span>
-            </a>
-          </div>
+          <h2 className="section-title">
+            Engineering Intelligent Systems{' '}
+            <span className="text-gradient">End to End.</span>
+          </h2>
         </div>
 
-        <div className="about-image-column">
-          <div className="about-image-wrapper glass-strong" ref={imageRef}>
-            <img 
-              src="/pfp.png" 
-              alt="Profile" 
-              className="about-image" 
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.nextSibling.style.display = 'flex';
-              }} 
-            />
-            <div className="about-image-placeholder" style={{ display: 'none' }}>
-              <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '1rem' }}>👨‍💻</span>
-              YOUR IMAGE HERE<br/>
-              <span style={{ fontSize: '0.65rem', opacity: 0.6, marginTop: '0.5rem', display: 'block' }}>Save image as <br/> /public/profile-placeholder.jpg</span>
+        <div className="about-layout">
+          {/* Editorial copy */}
+          <div className="about-editorial about-reveal">
+            {ABOUT.paragraphs.map((text, index) => (
+              <p
+                key={index}
+                className={index === 0 ? 'about-lead' : 'about-paragraph'}
+              >
+                {text}
+              </p>
+            ))}
+
+            <div className="about-actions">
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                <span>View Resume</span>
+                <ExternalLink size={15} />
+              </a>
+              <a href={PROFILE.resumeUrl} download className="btn btn-ghost">
+                <Download size={15} />
+                <span>Download PDF</span>
+              </a>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="about-cards">
-        <div className="about-card glass-strong">
-          <div className="about-card-icon"><GraduationCap size={28} /></div>
-          <div className="about-card-label">Education</div>
-          <div className="about-card-value">B.Tech CSE</div>
-          <div className="about-card-sub">CGPA: 7.10 — LPU, Punjab</div>
+          {/* Abstract cosmic mission panel (replaces profile picture) */}
+          <aside className="about-panel cosmic-card about-reveal" aria-label="Engineer profile overview">
+            <div className="about-panel-header">
+              <span className="about-panel-dot" aria-hidden="true" />
+              <span className="about-panel-code">SYSTEM // PROFILE</span>
+            </div>
+
+            <div className="about-orbital-graphic" aria-hidden="true">
+              <svg viewBox="0 0 280 180" fill="none" className="about-orbital-svg">
+                <defs>
+                  <linearGradient id="about-arc" x1="0" y1="0" x2="280" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#4D8DFF" />
+                    <stop offset="55%" stopColor="#8B5CF6" />
+                    <stop offset="100%" stopColor="#67E8F9" />
+                  </linearGradient>
+                  <radialGradient id="about-node-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#4D8DFF" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="#4D8DFF" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="140" cy="90" r="68" fill="url(#about-node-glow)" />
+                <ellipse
+                  cx="140"
+                  cy="90"
+                  rx="116"
+                  ry="42"
+                  transform="rotate(-14 140 90)"
+                  stroke="url(#about-arc)"
+                  strokeOpacity="0.5"
+                  strokeWidth="1"
+                />
+                <ellipse
+                  cx="140"
+                  cy="90"
+                  rx="92"
+                  ry="32"
+                  transform="rotate(20 140 90)"
+                  stroke="url(#about-arc)"
+                  strokeOpacity="0.35"
+                  strokeWidth="1"
+                  strokeDasharray="3 6"
+                />
+                <circle cx="140" cy="90" r="22" stroke="rgba(103, 232, 249, 0.45)" strokeWidth="1" />
+                <circle cx="140" cy="90" r="6" fill="#67E8F9" />
+                <circle cx="242" cy="64" r="3.5" fill="#4D8DFF" />
+                <circle cx="62" cy="62" r="3" fill="#8B5CF6" />
+                <circle cx="188" cy="134" r="3" fill="#67E8F9" />
+                <line x1="140" y1="90" x2="242" y2="64" stroke="#4D8DFF" strokeOpacity="0.28" strokeWidth="0.9" />
+                <line x1="140" y1="90" x2="62" y2="62" stroke="#8B5CF6" strokeOpacity="0.28" strokeWidth="0.9" />
+                <line x1="140" y1="90" x2="188" y2="134" stroke="#67E8F9" strokeOpacity="0.28" strokeWidth="0.9" />
+              </svg>
+            </div>
+
+            <dl className="about-telemetry-list">
+              {SYSTEM_TELEMETRY.map((item) => (
+                <div key={item.key} className="about-telemetry-row">
+                  <dt>{item.key}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
 
-        <div className="about-card glass-strong">
-          <div className="about-card-icon"><Cpu size={28} /></div>
-          <div className="about-card-label">Focus</div>
-          <div className="about-card-value">ML & Android Dev</div>
-          <div className="about-card-sub">Neural Networks · Kotlin · Native Apps · Deep Learning</div>
+        {/* Concise highlight cards */}
+        <div className="about-highlights about-reveal">
+          {ABOUT.highlights.map((item, idx) => {
+            const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
+            return (
+              <div key={item.label} className="about-highlight-card cosmic-card">
+                <div className="about-highlight-icon">
+                  <Icon size={18} />
+                </div>
+                <div className="about-highlight-label">{item.label}</div>
+                <div className="about-highlight-value">{item.value}</div>
+                <div className="about-highlight-detail">{item.detail}</div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

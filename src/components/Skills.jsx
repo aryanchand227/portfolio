@@ -1,141 +1,31 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Pause, Play } from 'lucide-react';
+import { SKILL_GROUPS } from '../data/portfolioData';
 import './Skills.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Each skill with name and devicon class
-const skillsRow1 = [
-  { name: 'Python', icon: 'devicon-python-plain' },
-  { name: 'Java', icon: 'devicon-java-plain' },
-  { name: 'C++', icon: 'devicon-cplusplus-plain' },
-  { name: 'C', icon: 'devicon-c-plain' },
-  { name: 'Kotlin', icon: 'devicon-kotlin-plain' },
-  { name: 'MySQL', icon: 'devicon-mysql-plain' },
-  { name: 'Flask', icon: 'devicon-flask-original' },
-];
-
-const skillsRow2 = [
-  { name: 'PyTorch', icon: 'devicon-pytorch-original' },
-  { name: 'TensorFlow', icon: 'devicon-tensorflow-original' },
-  { name: 'Keras', icon: 'devicon-keras-plain' },
-  { name: 'Scikit-learn', icon: 'devicon-python-plain' },
-  { name: 'NLTK', icon: 'devicon-python-plain' },
-  { name: 'spaCy', icon: 'devicon-python-plain' },
-  { name: 'Streamlit', icon: 'devicon-python-plain' },
-  { name: 'Django', icon: 'devicon-django-plain' },
-];
-
-const skillsRow3 = [
-  { name: 'VS Code', icon: 'devicon-vscode-plain' },
-  { name: 'Git', icon: 'devicon-git-plain' },
-  { name: 'GitHub', icon: 'devicon-github-original' },
-  { name: 'Kaggle', icon: 'devicon-kaggle-plain' },
-  { name: 'Linux', icon: 'devicon-linux-plain' },
-  { name: 'IntelliJ', icon: 'devicon-intellij-plain' },
-  { name: 'Android Studio', icon: 'devicon-androidstudio-plain' },
-];
-
-function MarqueeRow({ skills, direction = 'left', speed = 30, isPaused }) {
-  const trackRef = useRef(null);
-  const animRef = useRef(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const itemsWidth = track.scrollWidth / 2;
-
-    if (direction === 'left') {
-      animRef.current = gsap.to(track, {
-        x: -itemsWidth,
-        duration: speed,
-        ease: 'none',
-        repeat: -1,
-        modifiers: {
-          x: gsap.utils.unitize((x) => parseFloat(x) % itemsWidth),
-        },
-      });
-    } else {
-      gsap.set(track, { x: -itemsWidth });
-      animRef.current = gsap.to(track, {
-        x: 0,
-        duration: speed,
-        ease: 'none',
-        repeat: -1,
-        modifiers: {
-          x: gsap.utils.unitize((x) => {
-            const val = parseFloat(x);
-            return val >= 0 ? val - itemsWidth : val;
-          }),
-        },
-      });
-    }
-
-    return () => {
-      if (animRef.current) animRef.current.kill();
-    };
-  }, [direction, speed]);
-
-  useEffect(() => {
-    if (!animRef.current) return;
-    if (isPaused) {
-      animRef.current.pause();
-    } else {
-      animRef.current.resume();
-    }
-  }, [isPaused]);
-
-  // Slow down on hover, speed up on leave
-  const handleMouseEnter = () => {
-    if (animRef.current && !isPaused) {
-      gsap.to(animRef.current, { timeScale: 0.3, duration: 0.6 });
-    }
-  };
-  const handleMouseLeave = () => {
-    if (animRef.current && !isPaused) {
-      gsap.to(animRef.current, { timeScale: 1, duration: 0.6 });
-    }
-  };
-
-  const allSkills = [...skills, ...skills]; // duplicate for seamless loop
-
-  return (
-    <div
-      className="marquee-row"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div ref={trackRef} className="marquee-track">
-        {allSkills.map((skill, i) => (
-          <div key={`${skill.name}-${i}`} className="skill-card glass">
-            <i className={`${skill.icon} skill-icon`} />
-            <span className="skill-name">{skill.name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function Skills() {
   const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const ctx = gsap.context(() => {
-      gsap.from(headingRef.current, {
+      gsap.from('.skill-reveal', {
+        y: 26,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
-          end: 'top 40%',
-          scrub: 1,
+          once: true,
         },
-        x: -80,
-        opacity: 0,
       });
     }, sectionRef);
 
@@ -143,47 +33,79 @@ export default function Skills() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="section section-divider skills-section"
-      id="skills"
-    >
-      <div className="skills-header">
-        <div>
-          <div className="text-mono" style={{ marginBottom: '1.5rem' }}>
-            03 // TECH STACK
-          </div>
-          <div ref={headingRef} className="accent-bar">
-            <h2 className="text-section-title">
-              <span className="text-accent">SKILLS</span> ORBIT
+    <section ref={sectionRef} className="section section-divider skills-section" id="skills">
+      <div className="section-inner">
+        <div className="skills-header-row skill-reveal">
+          <div className="section-header" style={{ marginBottom: 0 }}>
+            <div className="section-eyebrow">
+              <span className="section-eyebrow-line" />
+              <span>03 // Technical Stack</span>
+            </div>
+            <h2 className="section-title">
+              Skills <span className="text-gradient">Orbit</span>
             </h2>
+            <p className="section-subtitle">
+              Tools, frameworks, and languages used to design, train, evaluate, and ship
+              intelligent applications.
+            </p>
+          </div>
+
+          <div className="skills-orbit-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="48" stroke="rgba(77,141,255,0.22)" strokeDasharray="3 6" />
+              <ellipse
+                cx="60"
+                cy="60"
+                rx="50"
+                ry="18"
+                transform="rotate(-28 60 60)"
+                stroke="rgba(139,92,246,0.35)"
+              />
+              <ellipse
+                cx="60"
+                cy="60"
+                rx="42"
+                ry="14"
+                transform="rotate(32 60 60)"
+                stroke="rgba(103,232,249,0.3)"
+              />
+              <circle cx="60" cy="60" r="6" fill="#4D8DFF" />
+              <circle cx="102" cy="39" r="3" fill="#67E8F9" />
+              <circle cx="24" cy="79" r="2.5" fill="#8B5CF6" />
+            </svg>
           </div>
         </div>
 
-        <button
-          className="pause-btn magnetic-btn"
-          onClick={() => setIsPaused(!isPaused)}
-          aria-label={isPaused ? 'Resume scrolling' : 'Pause scrolling'}
-        >
-          {isPaused ? <Play size={14} /> : <Pause size={14} />}
-          <span>{isPaused ? 'RESUME' : 'PAUSE'}</span>
-        </button>
-      </div>
+        <div className="skills-bento-grid">
+          {SKILL_GROUPS.map((group) => (
+            <div
+              key={group.id}
+              className={`skill-group-card cosmic-card skill-accent-${group.accent} skill-reveal`}
+            >
+              <div className="skill-group-top">
+                <span className="skill-group-tag">{group.tag}</span>
+                <span className="skill-group-count">{group.items.length} skills</span>
+              </div>
 
-      <div className="skills-row-label">
-        <span>LANGUAGES & DATABASE</span>
-      </div>
-      <MarqueeRow skills={skillsRow1} direction="left" speed={25} isPaused={isPaused} />
+              <h3 className="skill-group-title">{group.title}</h3>
+              <p className="skill-group-desc">{group.description}</p>
 
-      <div className="skills-row-label">
-        <span>LIBRARIES & FRAMEWORKS</span>
+              <div className="skill-chip-grid">
+                {group.items.map((item) => (
+                  <span key={item.name} className="skill-chip">
+                    {item.icon ? (
+                      <i className={`${item.icon} skill-chip-icon`} aria-hidden="true" />
+                    ) : (
+                      <span className="skill-chip-dot" aria-hidden="true" />
+                    )}
+                    <span>{item.name}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-      <MarqueeRow skills={skillsRow2} direction="right" speed={30} isPaused={isPaused} />
-
-      <div className="skills-row-label">
-        <span>PLATFORMS</span>
-      </div>
-      <MarqueeRow skills={skillsRow3} direction="left" speed={28} isPaused={isPaused} />
     </section>
   );
 }

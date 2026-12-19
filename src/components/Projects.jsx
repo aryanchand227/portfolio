@@ -1,245 +1,465 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ExternalLink } from 'lucide-react';
+import {
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Github,
+  Globe,
+  Sparkles,
+} from 'lucide-react';
+import { PROJECTS } from '../data/portfolioData';
 import './Projects.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
-  {
-    id: 1,
-    title: 'SPAM CLASSIFIER',
-    subtitle: 'NLP & SVM Web App',
-    description: 'Developed an NLP-based Spam Classification system using TF-IDF vectorization that detects if a message is Spam or Ham. Combined and preprocessed multiple datasets (Email, SMS, Phishing) for model training. Achieved an F1 score of 91.46% using Support Vector Machine (SVM) and deployed an interactive Streamlit web application for real-time predictions.',
-    tags: ['Python', 'NLTK', 'spaCy', 'Streamlit', 'SVM', 'NLP'],
-    number: '01',
-    link: 'https://github.com/aryanchand227',
-    date: 'Apr 2026 - May 2026',
-  },
-  {
-    id: 2,
-    title: 'CREDIT CARD FRAUD DETECTION',
-    subtitle: 'Supervised ML Model',
-    description: 'Developed a supervised ML fraud detection model using the Kaggle Credit Card Fraud dataset (200,000) with high class imbalance (<1% fraud). Worked with anonymized PCA features, compared Logistic Regression and Decision Tree models to prioritize recall, and achieved 91% recall using Logistic Regression.',
-    tags: ['Python', 'Scikit-learn', 'Machine Learning', 'PCA', 'Logistic Regression'],
-    number: '02',
-    link: 'https://github.com/aryanchand227',
-    date: 'Oct 2025 - Dec 2025',
-  },
-];
+function MultiAgentVisual() {
+  // 14 outer agent nodes arranged around a central StateGraph hub
+  const outerNodes = Array.from({ length: 14 }, (_, idx) => {
+    const angle = (idx / 14) * Math.PI * 2 - Math.PI / 2;
+    const rx = idx % 2 === 0 ? 112 : 84;
+    const ry = idx % 2 === 0 ? 84 : 62;
+    return {
+      id: idx + 1,
+      x: 160 + Math.cos(angle) * rx,
+      y: 120 + Math.sin(angle) * ry,
+      color: idx % 3 === 0 ? '#67E8F9' : idx % 3 === 1 ? '#4D8DFF' : '#8B5CF6',
+    };
+  });
 
-const training = [
-  {
-    id: 3,
-    title: 'ML SUMMER TRAINING',
-    subtitle: 'Applied Data Structures & Logic',
-    description: 'Intensive training focusing on systematic problem-solving, breaking complex tasks into components, and mapping real-world problems to known techniques. Gained hands-on experience with major data structures and solved interview-style problems using expert reasoning.',
-    tags: ['Data Structures', 'ML Pipelines', 'Algorithms', 'Problem-Solving'],
-    number: '01',
-    link: 'https://drive.google.com/file/d/1i9F29GBBm5pFcewsrJEu97ZmnIJPNqqJ/view?usp=sharing',
-    date: 'Jun 2025 - Aug 2025',
-  },
-];
+  return (
+    <div className="project-visual-panel" aria-hidden="true">
+      <div className="visual-label-row">
+        <span>ARCH // LANGGRAPH STATEGRAPH</span>
+        <span className="visual-pill-live">14 AGENTS</span>
+      </div>
+      <svg viewBox="0 0 320 240" fill="none" className="project-visual-svg">
+        <defs>
+          <radialGradient id="ma-hub" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#4D8DFF" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#4D8DFF" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="160" cy="120" r="64" fill="url(#ma-hub)" />
+        <ellipse cx="160" cy="120" rx="112" ry="84" stroke="rgba(148,163,184,0.14)" strokeDasharray="3 5" />
+        <ellipse cx="160" cy="120" rx="84" ry="62" stroke="rgba(77,141,255,0.18)" />
 
-const certificates = [
-  {
-    id: 4,
-    title: 'SUPERVISED ML: REGRESSION & CLASSIFICATION',
-    subtitle: 'DeepLearning.AI Certificate',
-    description: 'Mastered the fundamentals of supervised learning, including linear and logistic regression. Implemented optimization algorithms like gradient descent from scratch.',
-    tags: ['Regression', 'Classification', 'Optimization'],
-    number: '01',
-    link: 'https://www.coursera.org/account/accomplishments/verify/9969SOAH62W3',
-    date: 'May 2025 - Jul 2025',
-  },
-  {
-    id: 5,
-    title: 'ADVANCED LEARNING ALGORITHMS',
-    subtitle: 'DeepLearning.AI Certificate',
-    description: 'Implemented advanced supervised learning and neural networks. Focused on best practices for building robust and scalable deep learning architectures.',
-    tags: ['Neural Networks', 'PyTorch', 'Deep Learning'],
-    number: '02',
-    link: 'https://www.coursera.org/account/accomplishments/verify/XHIAWP3L4ORJ',
-    date: 'Jan 2026 - Mar 2026',
-  },
-  {
-    id: 6,
-    title: 'UNSUPERVISED LEARNING, RECOMMENDERS, REINFORCEMENT',
-    subtitle: 'DeepLearning.AI Certificate',
-    description: 'Focused on unsupervised learning techniques including clustering, anomaly detection, recommender systems (collaborative filtering & content-based), and reinforcement learning.',
-    tags: ['Clustering', 'Recommenders', 'Reinforcement Learning'],
-    number: '03',
-    link: 'https://www.coursera.org/account/accomplishments/verify/I5FQVJG42UUH',
-    date: 'Aug 2025 - Sep 2025',
-  },
-];
+        {outerNodes.map((node, i) => {
+          const next = outerNodes[(i + 1) % outerNodes.length];
+          return (
+            <g key={node.id}>
+              <line
+                x1="160"
+                y1="120"
+                x2={node.x}
+                y2={node.y}
+                stroke={node.color}
+                strokeOpacity="0.28"
+                strokeWidth="0.9"
+              />
+              {i % 2 === 0 && (
+                <line
+                  x1={node.x}
+                  y1={node.y}
+                  x2={next.x}
+                  y2={next.y}
+                  stroke="rgba(148,163,184,0.16)"
+                  strokeWidth="0.7"
+                />
+              )}
+              <circle cx={node.x} cy={node.y} r="6.5" fill="#0B1020" stroke={node.color} strokeWidth="1.2" />
+              <circle cx={node.x} cy={node.y} r="2.2" fill={node.color} />
+            </g>
+          );
+        })}
+
+        <circle cx="160" cy="120" r="24" fill="#0B1020" stroke="rgba(103,232,249,0.55)" strokeWidth="1.4" />
+        <text
+          x="160"
+          y="117"
+          textAnchor="middle"
+          fill="#F8FAFC"
+          fontFamily="JetBrains Mono, monospace"
+          fontSize="7.5"
+          fontWeight="600"
+        >
+          STATE
+        </text>
+        <text
+          x="160"
+          y="128"
+          textAnchor="middle"
+          fill="#67E8F9"
+          fontFamily="JetBrains Mono, monospace"
+          fontSize="7"
+        >
+          GRAPH
+        </text>
+      </svg>
+      <div className="visual-footer-meta">
+        <span>Shared State · Conditional Routing</span>
+        <span>Groq + SSE</span>
+      </div>
+    </div>
+  );
+}
+
+function ClassifierVisual() {
+  const circumference = 2 * Math.PI * 36;
+  const accOffset = circumference * (1 - 0.9856);
+  const f1Offset = circumference * (1 - 0.9755);
+
+  return (
+    <div className="project-visual-panel" aria-hidden="true">
+      <div className="visual-label-row">
+        <span>EVAL // DISTILBERT TEST SET</span>
+        <span className="visual-pill-live">PYTORCH</span>
+      </div>
+
+      <div className="classifier-rings">
+        <div className="metric-ring-card">
+          <svg viewBox="0 0 96 96" className="metric-ring-svg">
+            <defs>
+              <linearGradient id="ring-acc" x1="0" y1="0" x2="96" y2="96">
+                <stop offset="0%" stopColor="#4D8DFF" />
+                <stop offset="100%" stopColor="#67E8F9" />
+              </linearGradient>
+            </defs>
+            <circle cx="48" cy="48" r="36" fill="none" stroke="rgba(148,163,184,0.14)" strokeWidth="6" />
+            <circle
+              cx="48"
+              cy="48"
+              r="36"
+              fill="none"
+              stroke="url(#ring-acc)"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={accOffset}
+              transform="rotate(-90 48 48)"
+            />
+            <text
+              x="48"
+              y="52"
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontFamily="Space Grotesk, sans-serif"
+              fontSize="14"
+              fontWeight="700"
+            >
+              98.56%
+            </text>
+          </svg>
+          <span className="metric-ring-label">Accuracy</span>
+        </div>
+
+        <div className="metric-ring-card">
+          <svg viewBox="0 0 96 96" className="metric-ring-svg">
+            <defs>
+              <linearGradient id="ring-f1" x1="0" y1="0" x2="96" y2="96">
+                <stop offset="0%" stopColor="#8B5CF6" />
+                <stop offset="100%" stopColor="#67E8F9" />
+              </linearGradient>
+            </defs>
+            <circle cx="48" cy="48" r="36" fill="none" stroke="rgba(148,163,184,0.14)" strokeWidth="6" />
+            <circle
+              cx="48"
+              cy="48"
+              r="36"
+              fill="none"
+              stroke="url(#ring-f1)"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={f1Offset}
+              transform="rotate(-90 48 48)"
+            />
+            <text
+              x="48"
+              y="52"
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontFamily="Space Grotesk, sans-serif"
+              fontSize="14"
+              fontWeight="700"
+            >
+              97.55%
+            </text>
+          </svg>
+          <span className="metric-ring-label">F1-Score</span>
+        </div>
+      </div>
+
+      <div className="classifier-pipeline">
+        <span>Email · SMS · Phishing</span>
+        <span className="pipeline-arrow">→</span>
+        <span>DistilBERT</span>
+        <span className="pipeline-arrow">→</span>
+        <span className="pipeline-output">Spam / Ham</span>
+      </div>
+
+      <div className="visual-footer-meta">
+        <span>Class Probabilities & Confidence</span>
+        <span>HF Hub</span>
+      </div>
+    </div>
+  );
+}
+
+function SentinelVisual() {
+  const stages = [
+    { step: '01', name: 'Natural-Language Query', detail: 'Groq LLM + Pydantic Spec', color: '#4D8DFF' },
+    { step: '02', name: 'Query DSL Compiler', detail: 'Elasticsearch 8.x + Allowlist', color: '#67E8F9' },
+    { step: '03', name: 'Wazuh Normalization', detail: 'JWT Auth · Alert Correlation', color: '#8B5CF6' },
+    { step: '04', name: 'Risk Score & Reports', detail: 'MITRE ATT&CK · 0–100 · SHA-256', color: '#34D399' },
+  ];
+
+  return (
+    <div className="project-visual-panel" aria-hidden="true">
+      <div className="visual-label-row">
+        <span>PIPELINE // SIEM ASSISTANT</span>
+        <span className="visual-pill-live">134 TESTS</span>
+      </div>
+
+      <div className="sentinel-pipeline">
+        {stages.map((stage, i) => (
+          <div key={stage.step} className="sentinel-stage">
+            <span className="sentinel-dot" style={{ background: stage.color, boxShadow: `0 0 10px ${stage.color}` }} />
+            <div className="sentinel-stage-copy">
+              <div className="sentinel-stage-title">{stage.name}</div>
+              <div className="sentinel-stage-detail">{stage.detail}</div>
+            </div>
+            <span className="sentinel-step">{stage.step}</span>
+            {i < stages.length - 1 && <span className="sentinel-connector" />}
+          </div>
+        ))}
+      </div>
+
+      <div className="visual-footer-meta">
+        <span>Export: PDF · JSON · CSV</span>
+        <span>PostgreSQL</span>
+      </div>
+    </div>
+  );
+}
+
+function ProjectVisual({ type }) {
+  if (type === 'multi-agent') return <MultiAgentVisual />;
+  if (type === 'classifier') return <ClassifierVisual />;
+  return <SentinelVisual />;
+}
 
 function ProjectCard({ project }) {
   const cardRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(cardRef.current, {
-        scrollTrigger: {
-          trigger: cardRef.current,
-          start: 'top 85%',
-          end: 'top 40%',
-          scrub: 1.5,
-        },
-        y: 100,
-        opacity: 0,
-        scale: 0.95,
-      });
-    }, cardRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const handleMouseMove = (e) => {
     const card = cardRef.current;
     if (!card) return;
     const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -5;
-    const rotateY = ((x - centerX) / centerX) * 5;
-
-    gsap.to(card, {
-      rotateX,
-      rotateY,
-      duration: 0.4,
-      ease: 'power2.out',
-      transformPerspective: 1000,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    gsap.to(cardRef.current, {
-      rotateX: 0,
-      rotateY: 0,
-      duration: 0.6,
-      ease: 'elastic.out(1, 0.4)',
-    });
+    card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
   };
 
   return (
-    <div
+    <article
       ref={cardRef}
-      className="project-card"
+      className="featured-project-card cosmic-card project-reveal"
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
     >
-      <div className="project-card-flip-container">
-        
-        {/* FRONT FACE */}
-        <div className="project-card-front glass-strong">
-          <div className="project-card-top">
-            <span className="project-number text-mono">{project.number}</span>
-            <div className="project-card-top-right">
-              <span className="project-date text-mono">{project.date}</span>
-            </div>
-          </div>
-          
-          <div className="project-card-content">
-            <h3 className="project-title">{project.title}</h3>
-            <p className="project-subtitle text-accent">{project.subtitle}</p>
-          </div>
+      <div className="project-spotlight" aria-hidden="true" />
 
-          <div className="project-hover-prompt">
-            <span>Hover to explore</span>
-            <div className="prompt-arrow">→</div>
-          </div>
+      {/* Header bar */}
+      <div className="project-meta-bar">
+        <div className="project-meta-left">
+          <span className="project-num">{project.number}</span>
+          <span className="project-category-badge">{project.category}</span>
+          {project.sourceNote && (
+            <span className="project-source-note">{project.sourceNote}</span>
+          )}
         </div>
+        <div className="project-duration">
+          <Clock size={13} />
+          <span>{project.duration}</span>
+        </div>
+      </div>
 
-        {/* BACK FACE */}
-        <div className="project-card-back glass-strong">
-          <div className="project-card-content">
-            <h3 className="project-title" style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>{project.title}</h3>
-            <p className="project-description">{project.description}</p>
-          </div>
-          
-          <div className="project-tags">
-            {project.tags.map((tag) => (
-              <span key={tag} className="project-tag">
-                {tag}
-              </span>
+      {/* Main 2-column content */}
+      <div className="project-body-grid">
+        <div className="project-info">
+          <h3 className="project-heading">{project.title}</h3>
+          <p className="project-summary">{project.description}</p>
+
+          {/* Metrics strip */}
+          <div className="project-metrics-grid">
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className="project-metric-box">
+                <span className="project-metric-value">{metric.value}</span>
+                <span className="project-metric-label">{metric.label}</span>
+              </div>
             ))}
           </div>
 
-          <a 
-            href={project.link} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="project-link-btn magnetic-btn"
-          >
-            Verify / Source <ExternalLink size={16} />
-          </a>
+          {/* Key features */}
+          <div className="project-features-block">
+            <div className="project-block-label">Key Capabilities</div>
+            <ul className="project-features-list">
+              {project.features.map((feature) => (
+                <li key={feature}>
+                  <CheckCircle2 size={14} className="feature-check" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Tech stack */}
+          <div className="project-stack-block">
+            <div className="project-block-label">Technology Stack</div>
+            <div className="project-stack-list">
+              {project.stack.map((tech) => (
+                <span key={tech} className="tech-badge">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Deployment & Links */}
+          <div className="project-footer-bar">
+            <div className="project-actions">
+              {project.links.github ? (
+                <a
+                  href={project.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary project-action-btn"
+                >
+                  <Github size={15} />
+                  <span>GitHub</span>
+                  <ExternalLink size={13} />
+                </a>
+              ) : (
+                <span
+                  className="btn btn-placeholder"
+                  role="note"
+                  title="Placeholder: add the verified GitHub repository URL in src/data/portfolioData.js"
+                >
+                  <Github size={14} />
+                  <span>GitHub · URL Pending</span>
+                </span>
+              )}
+
+              {project.links.demo ? (
+                <a
+                  href={project.links.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary project-action-btn"
+                >
+                  <Globe size={15} />
+                  <span>Live Demo</span>
+                  <ExternalLink size={13} />
+                </a>
+              ) : (
+                <span
+                  className="btn btn-placeholder"
+                  role="note"
+                  title="Placeholder: add the verified Live Demo URL in src/data/portfolioData.js"
+                >
+                  <Globe size={14} />
+                  <span>Live Demo · URL Pending</span>
+                </span>
+              )}
+
+              {project.visualType === 'classifier' && (
+                project.links.model ? (
+                  <a
+                    href={project.links.model}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost project-action-btn"
+                  >
+                    <Sparkles size={14} />
+                    <span>HF Model</span>
+                    <ExternalLink size={12} />
+                  </a>
+                ) : (
+                  <span
+                    className="btn btn-placeholder"
+                    role="note"
+                    title="Placeholder: add the verified Hugging Face Hub model URL in src/data/portfolioData.js"
+                  >
+                    <Sparkles size={14} />
+                    <span>HF Hub · URL Pending</span>
+                  </span>
+                )
+              )}
+            </div>
+
+            {project.deployment && (
+              <span className="project-deployment">{project.deployment}</span>
+            )}
+          </div>
         </div>
 
+        {/* Architectural visual schematic */}
+        <div className="project-visual-col">
+          <ProjectVisual type={project.visualType} />
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 export default function Projects() {
   const sectionRef = useRef(null);
 
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray('.project-reveal');
+      cards.forEach((el) => {
+        gsap.from(el, {
+          y: 34,
+          opacity: 0,
+          duration: 0.78,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section
-      ref={sectionRef}
-      className="section section-divider projects-section"
-      id="projects"
-    >
-      {/* 01. PROJECT MATRIX */}
-      <div className="project-category-block">
-        <div className="text-mono" style={{ marginBottom: '2rem' }}>
-          02.01 // SELECTED WORKS
-        </div>
-        <div className="accent-bar">
-          <h2 className="text-section-title">
-            <span className="text-accent">PROJECT</span> MATRIX
+    <section ref={sectionRef} className="section section-divider projects-section" id="projects">
+      <div className="section-inner">
+        <div className="section-header project-reveal">
+          <div className="section-eyebrow">
+            <span className="section-eyebrow-line" />
+            <span>02 // Selected Projects</span>
+          </div>
+          <h2 className="section-title">
+            Featured <span className="text-gradient">AI Systems</span>
           </h2>
+          <p className="section-subtitle">
+            Production-oriented applications spanning multi-agent LLM orchestration,
+            transformer-based NLP classification, and conversational security analytics.
+          </p>
         </div>
-        <div className="projects-grid">
-          {projects.map((project, i) => (
+
+        <div className="projects-stack">
+          {PROJECTS.map((project) => (
             <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      </div>
-
-      {/* 02. TRAINING MATRIX */}
-      <div className="project-category-block" style={{ marginTop: '8rem' }}>
-        <div className="text-mono" style={{ marginBottom: '2rem' }}>
-          02.02 // SPECIALIZED TRAINING
-        </div>
-        <div className="accent-bar">
-          <h2 className="text-section-title">
-            <span className="text-accent">TRAINING</span> MATRIX
-          </h2>
-        </div>
-        <div className="projects-grid">
-          {training.map((item) => (
-            <ProjectCard key={item.id} project={item} />
-          ))}
-        </div>
-      </div>
-
-      {/* 03. CERTIFICATE MATRIX */}
-      <div className="project-category-block" style={{ marginTop: '8rem' }}>
-        <div className="text-mono" style={{ marginBottom: '2rem' }}>
-          02.03 // OFFICIAL CERTIFICATIONS
-        </div>
-        <div className="accent-bar">
-          <h2 className="text-section-title">
-            <span className="text-accent">CERTIFICATE</span> MATRIX
-          </h2>
-        </div>
-        <div className="projects-grid">
-          {certificates.map((cert) => (
-            <ProjectCard key={cert.id} project={cert} />
           ))}
         </div>
       </div>
